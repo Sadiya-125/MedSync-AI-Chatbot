@@ -97,6 +97,7 @@ def train(
     batch_size: int = 128,
     lr: float = 2e-3,
     patience: int = 4,
+    pos_weight_power: float = 0.0,
     log=print,
 ) -> tuple[HeartModule, np.ndarray, dict]:
     """Two stages, chosen after a joint multi-task run hurt GoEmotions (see RESULTS.md).
@@ -112,7 +113,10 @@ def train(
     # Stage 1: utterance emotions.
     stage1 = list(model.utterance_encoder.parameters()) + list(model.emotion_head.parameters())
     opt = torch.optim.AdamW(stage1, lr=lr, weight_decay=1e-2)
-    bce = nn.BCEWithLogitsLoss()
+    # pos_weight_power > 0 up-weights rare emotions: weight = (negatives / positives) ** power.
+    positives = torch.from_numpy(go["train"].labels).sum(0).clamp(min=1)
+    pos_weight = ((len(go["train"].labels) - positives) / positives) ** pos_weight_power
+    bce = nn.BCEWithLogitsLoss(pos_weight=pos_weight)
     go_x, go_y = torch.from_numpy(go["train"].emb), torch.from_numpy(go["train"].labels)
     best, best_state, best_epoch, bad, best_th = -1.0, None, 0, 0, None
     for epoch in range(1, epochs + 1):

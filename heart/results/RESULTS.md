@@ -55,3 +55,14 @@ Measured through the local FastAPI service on CPU: 20 to 62 ms per `/affect` cal
 1. Joint multi-task training (one GoEmotions batch and one EmpatheticDialogues batch per step, shared encoder) reached only 0.32 to 0.33 validation macro F1 on GoEmotions, below the linear probe. The conversation task overfitted within a few epochs and dragged the shared encoder with it.
 2. Two-stage training with a single shared pathway fixed GoEmotions (0.41 validation) but dropped EmpatheticDialogues to 0.36, because a frozen 28 emotion space cannot describe situations like "prepared" or "nostalgic".
 3. The final design keeps two stages and adds a separate context pathway for the memory. That recovered both tasks.
+
+## Follow-up: class weighting for rare emotions
+
+Because nervousness and grief score poorly, stage 1 now accepts `pos_weight_power`, which up-weights rare labels by (negatives / positives) to that power. Run on 10 December 2026 with the same three seeds (test split, mean):
+
+| Setting | Val macro F1 | Test macro F1 | ED accuracy | Distress AUROC | Nervousness F1 | Grief F1 | Fear F1 |
+|---|---|---|---|---|---|---|---|
+| 0.0 (shipped) | 0.410 | 0.382 | 0.455 | 0.860 | 0.136 | 0.362 | 0.525 |
+| 0.5 | 0.408 | 0.380 | 0.455 | 0.853 | 0.214 | 0.372 | 0.497 |
+
+Weighting lifts nervousness by about 8 points but costs about 3 points on fear and a little distress AUROC, and validation macro F1 does not improve. By the rule used everywhere else (choose on validation), the shipped checkpoint stays at 0.0. It is a reasonable switch to flip if nervous patients matter more than frightened ones for your use.

@@ -1,8 +1,10 @@
+import hmac
 import logging
 import os
 from pathlib import Path
+from typing import Annotated
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, Header, HTTPException
 from pydantic import BaseModel, Field
 from sentence_transformers import SentenceTransformer
 
@@ -36,13 +38,22 @@ except Exception:
     logger.exception("MedSync Heart is disabled: could not load %s", HEART_WEIGHTS)
 
 
+# Optional shared secret. When set, /affect requires "Authorization: Bearer <key>",
+# so only the MedSync backend can send patient messages to this public Space.
+HEART_API_KEY = os.getenv("HEART_API_KEY", "")
+
+
 class AffectRequest(BaseModel):
     # The patient's own messages, oldest first. Only the last 8 are used.
-    messages: list[str] = Field(min_length=1, max_length=50)
+    messages: list[Annotated[str, Field(max_length=8000)]] = Field(min_length=1, max_length=50)
 
 
+# A plain def, not async: FastAPI runs it in a worker thread, so CPU-bound
+# encoding does not block other requests on the event loop.
 @app.post("/affect")
-async def affect(req: AffectRequest):
+def affect(req: AffectRequest, authorization: Annotated[str, Header()] = ""):
+    if HEART_API_KEY and not hmac.compare_digest(authorization, f"Bearer {HEART_API_KEY}"):
+        raise HTTPException(status_code=401, detail="Unauthorized")
     if heart_engine is None:
         raise HTTPException(status_code=503, detail="Affect Model Not Loaded")
     try:
