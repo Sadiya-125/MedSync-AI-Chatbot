@@ -68,10 +68,10 @@ It is not a new kind of neural layer, and it should not be described as one.
 pip install -r heart/requirements.txt          # runtime: torch, sentence-transformers, numpy
 pip install -r heart/requirements-train.txt    # training: also datasets, scikit-learn
 python -m heart.experiments                    # about 4 min on 4 CPU cores, plus 4 min to embed on first run
-python -m pytest tests                         # 18 unit tests
+python -m pytest tests                         # 22 tests
 EMBED_DEVICE=cpu uvicorn embedding_service:app --port 7860
 curl -s localhost:7860/affect -H 'content-type: application/json' \
   -d '{"messages": ["I have had chest tightness since morning", "I am really scared"]}'
 ```
 
-The service only uses the heart when `heart/weights/heart_v1.pt` loads; otherwise `/affect` returns 503 and `/embed` keeps working. Patient messages are not logged or stored.
+The service only uses the heart when `heart/weights/heart_v1.pt` loads; otherwise `/affect` returns 503 and `/embed` keeps working. Set `HEART_API_KEY` on the Space (and the same value on Vercel) so only MedSync can call `/affect`. Patient messages are not logged or stored.
