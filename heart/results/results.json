@@ -1,0 +1,463 @@
+{
+  "splits": {
+    "goemotions": {
+      "train": 43410,
+      "validation": 5426,
+      "test": 5427
+    },
+    "empathetic": {
+      "train": 19533,
+      "validation": 2770,
+      "test": 2547
+    }
+  },
+  "baselines": {
+    "goemotions_logreg_macro_f1": 0.37582050601769135,
+    "empathetic_logreg_first_turn": {
+      "accuracy": 0.4169611307420495,
+      "macro_f1": 0.4079963386660378,
+      "top3_accuracy": 0.6882606988614056
+    },
+    "empathetic_logreg_mean_of_turns": {
+      "accuracy": 0.42285041224970554,
+      "macro_f1": 0.410986060722406,
+      "top3_accuracy": 0.71849234393404
+    }
+  },
+  "heart_full": {
+    "runs": [
+      {
+        "goemotions_test": {
+          "macro_f1": 0.3729752380987995,
+          "micro_f1": 0.4778998124832574,
+          "per_label_f1": {
+            "admiration": 0.5717,
+            "amusement": 0.6937,
+            "anger": 0.359,
+            "annoyance": 0.2937,
+            "approval": 0.2969,
+            "caring": 0.3406,
+            "confusion": 0.2725,
+            "curiosity": 0.3721,
+            "desire": 0.281,
+            "disappointment": 0.1636,
+            "disapproval": 0.2897,
+            "disgust": 0.4016,
+            "embarrassment": 0.2308,
+            "excitement": 0.3246,
+            "fear": 0.527,
+            "gratitude": 0.823,
+            "grief": 0.2222,
+            "joy": 0.4122,
+            "love": 0.6596,
+            "nervousness": 0.1111,
+            "optimism": 0.4135,
+            "pride": 0.3704,
+            "realization": 0.1758,
+            "relief": 0.0,
+            "remorse": 0.4748,
+            "sadness": 0.4491,
+            "surprise": 0.2756,
+            "neutral": 0.6374
+          }
+        },
+        "empathetic_test": {
+          "accuracy": 0.458578720062819,
+          "macro_f1": 0.4410244026758906,
+          "top3_accuracy": 0.7177071063996859
+        },
+        "empathetic_test_by_prefix": {
+          "first_1_turns": 0.419709462112289,
+          "first_2_turns": 0.4562230074597566,
+          "first_3_turns": 0.4589713388299961
+        },
+        "distress_on_empathetic_test": {
+          "auroc_negative_vs_positive": 0.856522712016111,
+          "mean_distress_negative": 0.24052820824124155,
+          "mean_distress_positive": 0.07637766075356532,
+          "n": 2102
+        },
+        "train_info": {
+          "stage1_best_epoch": 4,
+          "stage1_val_go_macro_f1": 0.41426940882155844,
+          "stage2_best_epoch": 5,
+          "stage2_val_ed_acc": 0.4790613718411552,
+          "parameters": 1123805,
+          "seconds": 39
+        }
+      },
+      {
+        "goemotions_test": {
+          "macro_f1": 0.37655738398880134,
+          "micro_f1": 0.4680277609325517,
+          "per_label_f1": {
+            "admiration": 0.5526,
+            "amusement": 0.7022,
+            "anger": 0.2922,
+            "annoyance": 0.2922,
+            "approval": 0.3009,
+            "caring": 0.3119,
+            "confusion": 0.2584,
+            "curiosity": 0.3574,
+            "desire": 0.2456,
+            "disappointment": 0.1809,
+            "disapproval": 0.2719,
+            "disgust": 0.3623,
+            "embarrassment": 0.2985,
+            "excitement": 0.3333,
+            "fear": 0.4848,
+            "gratitude": 0.8173,
+            "grief": 0.3636,
+            "joy": 0.4218,
+            "love": 0.6667,
+            "nervousness": 0.1667,
+            "optimism": 0.4241,
+            "pride": 0.4138,
+            "realization": 0.1452,
+            "relief": 0.1026,
+            "remorse": 0.459,
+            "sadness": 0.3928,
+            "surprise": 0.2928,
+            "neutral": 0.6323
+          }
+        },
+        "empathetic_test": {
+          "accuracy": 0.4471927758146839,
+          "macro_f1": 0.438702994108596,
+          "top3_accuracy": 0.7216332940714566
+        },
+        "empathetic_test_by_prefix": {
+          "first_1_turns": 0.4047899489595603,
+          "first_2_turns": 0.44287396937573614,
+          "first_3_turns": 0.4464075382803298
+        },
+        "distress_on_empathetic_test": {
+          "auroc_negative_vs_positive": 0.8599966435444172,
+          "mean_distress_negative": 0.24916470990492487,
+          "mean_distress_positive": 0.07846267505880869,
+          "n": 2102
+        },
+        "train_info": {
+          "stage1_best_epoch": 4,
+          "stage1_val_go_macro_f1": 0.409378298338732,
+          "stage2_best_epoch": 7,
+          "stage2_val_ed_acc": 0.467870036101083,
+          "parameters": 1123805,
+          "seconds": 42
+        }
+      },
+      {
+        "goemotions_test": {
+          "macro_f1": 0.3957516221482257,
+          "micro_f1": 0.4701025607946849,
+          "per_label_f1": {
+            "admiration": 0.5479,
+            "amusement": 0.6918,
+            "anger": 0.3659,
+            "annoyance": 0.2848,
+            "approval": 0.2901,
+            "caring": 0.2885,
+            "confusion": 0.2569,
+            "curiosity": 0.34,
+            "desire": 0.2957,
+            "disappointment": 0.191,
+            "disapproval": 0.266,
+            "disgust": 0.4623,
+            "embarrassment": 0.3077,
+            "excitement": 0.3222,
+            "fear": 0.5616,
+            "gratitude": 0.8034,
+            "grief": 0.5,
+            "joy": 0.3868,
+            "love": 0.6653,
+            "nervousness": 0.1304,
+            "optimism": 0.4731,
+            "pride": 0.4615,
+            "realization": 0.1934,
+            "relief": 0.125,
+            "remorse": 0.5191,
+            "sadness": 0.4277,
+            "surprise": 0.2869,
+            "neutral": 0.636
+          }
+        },
+        "empathetic_test": {
+          "accuracy": 0.4601491951315273,
+          "macro_f1": 0.4442442517472922,
+          "top3_accuracy": 0.7283078131134668
+        },
+        "empathetic_test_by_prefix": {
+          "first_1_turns": 0.4016489988221437,
+          "first_2_turns": 0.45386729485669414,
+          "first_3_turns": 0.4609344326658814
+        },
+        "distress_on_empathetic_test": {
+          "auroc_negative_vs_positive": 0.8628449690460208,
+          "mean_distress_negative": 0.2624272370415429,
+          "mean_distress_positive": 0.0857863091179559,
+          "n": 2102
+        },
+        "train_info": {
+          "stage1_best_epoch": 4,
+          "stage1_val_go_macro_f1": 0.407210058319701,
+          "stage2_best_epoch": 2,
+          "stage2_val_ed_acc": 0.4772563176895307,
+          "parameters": 1123805,
+          "seconds": 26
+        }
+      }
+    ],
+    "summary": {
+      "goemotions_macro_f1": {
+        "mean": 0.3818,
+        "std": 0.01
+      },
+      "goemotions_micro_f1": {
+        "mean": 0.472,
+        "std": 0.0042
+      },
+      "empathetic_accuracy": {
+        "mean": 0.4553,
+        "std": 0.0058
+      },
+      "empathetic_macro_f1": {
+        "mean": 0.4413,
+        "std": 0.0023
+      },
+      "empathetic_top3": {
+        "mean": 0.7225,
+        "std": 0.0044
+      },
+      "empathetic_acc_first_1": {
+        "mean": 0.4087,
+        "std": 0.0079
+      },
+      "empathetic_acc_first_2": {
+        "mean": 0.451,
+        "std": 0.0058
+      },
+      "distress_auroc": {
+        "mean": 0.8598,
+        "std": 0.0026
+      }
+    }
+  },
+  "heart_no_affect_grounding": {
+    "runs": [
+      {
+        "goemotions_test": {
+          "macro_f1": 0.3815243478665859,
+          "micro_f1": 0.46573579563734635,
+          "per_label_f1": {
+            "admiration": 0.5626,
+            "amusement": 0.7346,
+            "anger": 0.3977,
+            "annoyance": 0.2825,
+            "approval": 0.2865,
+            "caring": 0.3123,
+            "confusion": 0.2027,
+            "curiosity": 0.3333,
+            "desire": 0.3089,
+            "disappointment": 0.161,
+            "disapproval": 0.2809,
+            "disgust": 0.4036,
+            "embarrassment": 0.3,
+            "excitement": 0.321,
+            "fear": 0.5595,
+            "gratitude": 0.7972,
+            "grief": 0.25,
+            "joy": 0.4277,
+            "love": 0.6627,
+            "nervousness": 0.1923,
+            "optimism": 0.4282,
+            "pride": 0.4286,
+            "realization": 0.1448,
+            "relief": 0.0952,
+            "remorse": 0.4776,
+            "sadness": 0.4153,
+            "surprise": 0.2922,
+            "neutral": 0.6236
+          }
+        },
+        "empathetic_test": {
+          "accuracy": 0.4491558696505693,
+          "macro_f1": 0.4274021663366297,
+          "top3_accuracy": 0.7259521005104044
+        },
+        "empathetic_test_by_prefix": {
+          "first_1_turns": 0.4165685119748724,
+          "first_2_turns": 0.4444444444444444,
+          "first_3_turns": 0.4507263447192776
+        },
+        "distress_on_empathetic_test": {
+          "auroc_negative_vs_positive": 0.8515961810994257,
+          "mean_distress_negative": 0.21816923881487266,
+          "mean_distress_positive": 0.06484702069311331,
+          "n": 2102
+        },
+        "train_info": {
+          "stage1_best_epoch": 6,
+          "stage1_val_go_macro_f1": 0.4096838931751021,
+          "stage2_best_epoch": 3,
+          "stage2_val_ed_acc": 0.4768953068592058,
+          "parameters": 1102301,
+          "seconds": 30
+        }
+      },
+      {
+        "goemotions_test": {
+          "macro_f1": 0.3719991046129416,
+          "micro_f1": 0.48737972388788176,
+          "per_label_f1": {
+            "admiration": 0.5824,
+            "amusement": 0.719,
+            "anger": 0.3524,
+            "annoyance": 0.2908,
+            "approval": 0.3017,
+            "caring": 0.3039,
+            "confusion": 0.2557,
+            "curiosity": 0.3806,
+            "desire": 0.2593,
+            "disappointment": 0.1588,
+            "disapproval": 0.2986,
+            "disgust": 0.4434,
+            "embarrassment": 0.2041,
+            "excitement": 0.3133,
+            "fear": 0.5143,
+            "gratitude": 0.7907,
+            "grief": 0.2,
+            "joy": 0.4024,
+            "love": 0.6525,
+            "nervousness": 0.0,
+            "optimism": 0.4552,
+            "pride": 0.4444,
+            "realization": 0.1134,
+            "relief": 0.1176,
+            "remorse": 0.496,
+            "sadness": 0.4527,
+            "surprise": 0.2767,
+            "neutral": 0.636
+          }
+        },
+        "empathetic_test": {
+          "accuracy": 0.44326658814291325,
+          "macro_f1": 0.42851826235328483,
+          "top3_accuracy": 0.7235963879073419
+        },
+        "empathetic_test_by_prefix": {
+          "first_1_turns": 0.4083235178641539,
+          "first_2_turns": 0.4424813506085591,
+          "first_3_turns": 0.4436592069100903
+        },
+        "distress_on_empathetic_test": {
+          "auroc_negative_vs_positive": 0.8628524278362049,
+          "mean_distress_negative": 0.23642052528924076,
+          "mean_distress_positive": 0.07660030220141978,
+          "n": 2102
+        },
+        "train_info": {
+          "stage1_best_epoch": 3,
+          "stage1_val_go_macro_f1": 0.40878076999774277,
+          "stage2_best_epoch": 4,
+          "stage2_val_ed_acc": 0.4747292418772563,
+          "parameters": 1102301,
+          "seconds": 26
+        }
+      },
+      {
+        "goemotions_test": {
+          "macro_f1": 0.38769244665161345,
+          "micro_f1": 0.45882942724652215,
+          "per_label_f1": {
+            "admiration": 0.5993,
+            "amusement": 0.7296,
+            "anger": 0.3605,
+            "annoyance": 0.2608,
+            "approval": 0.2928,
+            "caring": 0.3202,
+            "confusion": 0.2327,
+            "curiosity": 0.335,
+            "desire": 0.313,
+            "disappointment": 0.1663,
+            "disapproval": 0.2712,
+            "disgust": 0.4732,
+            "embarrassment": 0.2903,
+            "excitement": 0.329,
+            "fear": 0.5389,
+            "gratitude": 0.8037,
+            "grief": 0.381,
+            "joy": 0.3866,
+            "love": 0.6692,
+            "nervousness": 0.2,
+            "optimism": 0.441,
+            "pride": 0.3077,
+            "realization": 0.1575,
+            "relief": 0.1379,
+            "remorse": 0.5109,
+            "sadness": 0.4345,
+            "surprise": 0.2826,
+            "neutral": 0.6296
+          }
+        },
+        "empathetic_test": {
+          "accuracy": 0.4424813506085591,
+          "macro_f1": 0.43382697241434154,
+          "top3_accuracy": 0.7086768747546133
+        },
+        "empathetic_test_by_prefix": {
+          "first_1_turns": 0.39968590498625833,
+          "first_2_turns": 0.4389477817039654,
+          "first_3_turns": 0.4416961130742049
+        },
+        "distress_on_empathetic_test": {
+          "auroc_negative_vs_positive": 0.8601327664652794,
+          "mean_distress_negative": 0.23560212018676846,
+          "mean_distress_positive": 0.07186511627972293,
+          "n": 2102
+        },
+        "train_info": {
+          "stage1_best_epoch": 4,
+          "stage1_val_go_macro_f1": 0.4066880941791964,
+          "stage2_best_epoch": 6,
+          "stage2_val_ed_acc": 0.4714801444043321,
+          "parameters": 1102301,
+          "seconds": 31
+        }
+      }
+    ],
+    "summary": {
+      "goemotions_macro_f1": {
+        "mean": 0.3804,
+        "std": 0.0065
+      },
+      "goemotions_micro_f1": {
+        "mean": 0.4706,
+        "std": 0.0122
+      },
+      "empathetic_accuracy": {
+        "mean": 0.445,
+        "std": 0.003
+      },
+      "empathetic_macro_f1": {
+        "mean": 0.4299,
+        "std": 0.0028
+      },
+      "empathetic_top3": {
+        "mean": 0.7194,
+        "std": 0.0076
+      },
+      "empathetic_acc_first_1": {
+        "mean": 0.4082,
+        "std": 0.0069
+      },
+      "empathetic_acc_first_2": {
+        "mean": 0.442,
+        "std": 0.0023
+      },
+      "distress_auroc": {
+        "mean": 0.8582,
+        "std": 0.0048
+      }
+    }
+  }
+}

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+:root{--font-display:"Bricolage Grotesque","Inter",system-ui,sans-serif;--font-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+--ink:#14213d;--muted:#5b6478;--line:#c9d1e0;--brain:#e8eefc;--brainS:#3b5bdb;--heart:#fdecee;--heartS:#c2255c;--rule:#eef7f0;--ruleS:#2b8a3e;--app:#f4f4f6;--appS:#495057}
+body{margin:0;background:#fff;font-family:var(--font-body);color:var(--ink)}
+svg text{font-family:var(--font-body)}
+.t{font-family:var(--font-display);font-weight:700}
+</style></head><body>
+<svg width="1600" height="980" viewBox="0 0 1600 980" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6478"/></marker></defs>
+<text x="60" y="64" class="t" font-size="34">MedSync Heart: an affect module beside the existing AI</text>
+<text x="60" y="98" font-size="17" fill="#5b6478">The brain (frozen MiniLM encoder and Gemini) stays as it is. The heart reads the same embeddings and steers tone, never medical content.</text>
+
+<!-- legend -->
+<g font-size="14" fill="#5b6478">
+<rect x="1060" y="120" width="18" height="18" rx="4" fill="var(--brain)" stroke="var(--brainS)"/><text x="1086" y="134">Existing brain (unchanged)</text>
+<rect x="1060" y="148" width="18" height="18" rx="4" fill="var(--heart)" stroke="var(--heartS)"/><text x="1086" y="162">Heart: trained network (1.1M params)</text>
+<rect x="1400" y="120" width="18" height="18" rx="4" fill="var(--rule)" stroke="var(--ruleS)"/><text x="1426" y="134">Deterministic rules</text>
+<rect x="1400" y="148" width="18" height="18" rx="4" fill="#fff" stroke="#adb5bd" stroke-dasharray="5 4"/><text x="1426" y="162">Untrained extension</text>
+</g>
+
+<!-- app column -->
+<rect x="60" y="200" width="230" height="120" rx="14" fill="var(--app)" stroke="var(--appS)"/>
+<text x="80" y="236" class="t" font-size="19">Patient chat</text>
+<text x="80" y="262" font-size="14" fill="#5b6478">Next.js /api/chat</text>
+<text x="80" y="284" font-size="14" fill="#5b6478">last 8 patient messages</text>
+<text x="80" y="306" font-size="14" fill="#5b6478">u₁ … u_T</text>
+
+<rect x="60" y="640" width="230" height="110" rx="14" fill="#fff" stroke="#adb5bd" stroke-dasharray="6 5"/>
+<text x="80" y="676" class="t" font-size="19">Health Connect</text>
+<text x="80" y="702" font-size="14" fill="#5b6478">heart rate, SpO₂ (future)</text>
+<text x="80" y="724" font-size="14" fill="#5b6478">no paired public data yet</text>
+
+<!-- encoder -->
+<rect x="350" y="200" width="250" height="120" rx="14" fill="var(--brain)" stroke="var(--brainS)"/>
+<text x="370" y="236" class="t" font-size="19">MiniLM-L6-v2 (frozen)</text>
+<text x="370" y="262" font-size="14" fill="#5b6478">same encoder as Pinecone</text>
+<text x="370" y="284" font-size="14" fill="#5b6478">retrieval, already hosted</text>
+<text x="370" y="306" font-size="14" fill="#5b6478">eₜ ∈ ℝ³⁸⁴ per message</text>
+<line x1="290" y1="260" x2="346" y2="260" stroke="#5b6478" stroke-width="2" marker-end="url(#a)"/>
+
+<!-- heart frame -->
+<rect x="650" y="190" width="560" height="580" rx="20" fill="#fff8f9" stroke="var(--heartS)" stroke-width="2"/>
+<text x="672" y="224" class="t" font-size="21" fill="var(--heartS)">Heart network</text>
+
+<rect x="680" y="240" width="240" height="96" rx="12" fill="var(--heart)" stroke="var(--heartS)"/>
+<text x="698" y="272" class="t" font-size="17">Utterance affect encoder</text>
+<text x="698" y="296" font-size="14" fill="#5b6478">2 layer MLP, stage 1, then frozen</text>
+<text x="698" y="318" font-size="14" fill="#5b6478">hₜ ∈ ℝ²⁵⁶</text>
+<line x1="600" y1="260" x2="676" y2="280" stroke="#5b6478" stroke-width="2" marker-end="url(#a)"/>
+
+<rect x="950" y="240" width="235" height="96" rx="12" fill="var(--heart)" stroke="var(--heartS)"/>
+<text x="968" y="272" class="t" font-size="17">Emotion head</text>
+<text x="968" y="296" font-size="14" fill="#5b6478">28 labels, multi-label</text>
+<text x="968" y="318" font-size="14" fill="#5b6478">trained on GoEmotions</text>
+<line x1="920" y1="288" x2="946" y2="288" stroke="#5b6478" stroke-width="2" marker-end="url(#a)"/>
+
+<rect x="680" y="380" width="240" height="96" rx="12" fill="var(--heart)" stroke="var(--heartS)"/>
+<text x="698" y="412" class="t" font-size="17">Context encoder</text>
+<text x="698" y="436" font-size="14" fill="#5b6478">LayerNorm, linear, GELU</text>
+<text x="698" y="458" font-size="14" fill="#5b6478">situation semantics xₜ</text>
+<path d="M600 300 C630 330 640 420 676 428" fill="none" stroke="#5b6478" stroke-width="2" marker-end="url(#a)"/>
+
+<rect x="950" y="380" width="235" height="96" rx="12" fill="var(--heart)" stroke="var(--heartS)"/>
+<text x="968" y="412" class="t" font-size="17">Affective memory</text>
+<text x="968" y="436" font-size="14" fill="#5b6478">GRU over [xₜ ; pₜ]</text>
+<text x="968" y="458" font-size="14" fill="#5b6478">attention pool + last state</text>
+<line x1="920" y1="428" x2="946" y2="428" stroke="#5b6478" stroke-width="2" marker-end="url(#a)"/>
+<line x1="1067" y1="336" x2="1067" y2="376" stroke="#5b6478" stroke-width="2" marker-end="url(#a)"/>
+<text x="1076" y="362" font-size="13" fill="#5b6478">pₜ (affect grounding)</text>
+
+<rect x="680" y="520" width="240" height="96" rx="12" fill="#fff" stroke="#adb5bd" stroke-dasharray="6 5"/>
+<text x="698" y="552" class="t" font-size="17">Physiological gate</text>
+<text x="698" y="576" font-size="14" fill="#5b6478">zero initialised, identity</text>
+<text x="698" y="598" font-size="14" fill="#5b6478">until trained on vitals</text>
+<line x1="290" y1="695" x2="676" y2="580" stroke="#adb5bd" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#a)"/>
+<path d="M1000 476 C1000 500 940 520 924 540" fill="none" stroke="#5b6478" stroke-width="2" marker-end="url(#a)"/>
+
+<rect x="950" y="520" width="235" height="96" rx="12" fill="var(--heart)" stroke="var(--heartS)"/>
+<text x="968" y="552" class="t" font-size="17">Context head</text>
+<text x="968" y="576" font-size="14" fill="#5b6478">32 situations, softmax</text>
+<text x="968" y="598" font-size="14" fill="#5b6478">trained on EmpatheticDialogues</text>
+<line x1="920" y1="590" x2="946" y2="590" stroke="#5b6478" stroke-width="2" marker-end="url(#a)"/>
+
+<rect x="680" y="650" width="505" height="96" rx="12" fill="var(--rule)" stroke="var(--ruleS)"/>
+<text x="698" y="682" class="t" font-size="17">Distress score and trend</text>
+<text x="698" y="706" font-size="14" fill="#5b6478">noisy-OR over weighted fear, grief, nervousness, sadness …</text>
+<text x="698" y="728" font-size="14" fill="#5b6478">per turn, so the planner can see worry rising or easing</text>
+<path d="M1185 288 C1230 288 1230 698 1189 698" fill="none" stroke="#5b6478" stroke-width="2" marker-end="url(#a)"/>
+
+<!-- rules column -->
+<rect x="1260" y="250" width="290" height="110" rx="14" fill="var(--rule)" stroke="var(--ruleS)"/>
+<text x="1280" y="286" class="t" font-size="19">Crisis screen</text>
+<text x="1280" y="312" font-size="14" fill="#5b6478">audited patterns, can only raise</text>
+<text x="1280" y="334" font-size="14" fill="#5b6478">an alarm: 108 and Tele-MANAS 14416</text>
+<path d="M175 200 C175 160 1405 160 1405 246" fill="none" stroke="#5b6478" stroke-width="2" marker-end="url(#a)"/>
+
+<rect x="1260" y="470" width="290" height="140" rx="14" fill="var(--rule)" stroke="var(--ruleS)"/>
+<text x="1280" y="506" class="t" font-size="19">Care planner</text>
+<text x="1280" y="532" font-size="14" fill="#5b6478">emotions, distress, trend, crisis</text>
+<text x="1280" y="554" font-size="14" fill="#5b6478">to tone: neutral, supportive,</text>
+<text x="1280" y="576" font-size="14" fill="#5b6478">reassuring or crisis, plus short</text>
+<text x="1280" y="598" font-size="14" fill="#5b6478">readable instructions</text>
+<line x1="1185" y1="690" x2="1256" y2="580" stroke="#5b6478" stroke-width="2" marker-end="url(#a)"/>
+<line x1="1405" y1="360" x2="1405" y2="466" stroke="#5b6478" stroke-width="2" marker-end="url(#a)"/>
+
+<!-- brain output -->
+<rect x="350" y="830" width="1200" height="110" rx="16" fill="var(--brain)" stroke="var(--brainS)"/>
+<text x="372" y="866" class="t" font-size="19">Gemini prompt (brain, unchanged rules)</text>
+<text x="372" y="894" font-size="15" fill="#5b6478">safety and disclaimer rules · tone block from the heart (about 80 tokens) · patient profile · medical pipeline data · Pinecone sources · history</text>
+<text x="372" y="920" font-size="15" fill="#5b6478">isEmergency = model says [EMERGENCY_ALERT] OR crisis screen fires  →  108 button in the chat UI</text>
+<line x1="1405" y1="610" x2="1405" y2="826" stroke="#5b6478" stroke-width="2" marker-end="url(#a)"/>
+<line x1="475" y1="320" x2="475" y2="826" stroke="#5b6478" stroke-width="2" stroke-dasharray="3 4" marker-end="url(#a)"/>
+<text x="486" y="800" font-size="13" fill="#5b6478">same embedding also drives retrieval</text>
+</svg></body></html>
